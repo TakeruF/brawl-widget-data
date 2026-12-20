@@ -2,7 +2,7 @@
 // キーは Secret「BS_TOKEN」から読む。キーは登録 IP 45.79.218.79（RoyaleAPI プロキシ）で発行すること。
 import fs from "node:fs";
 
-const TAG = "2CRU9YUC";
+const TAG = "2CRU9YU9UC";
 const BASE = "https://bsproxy.royaleapi.dev/v1";
 const OUT = "data.json";
 
