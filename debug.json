@@ -1,0 +1,222 @@
+{
+ "playerTop": {
+  "tag": "#2CRU9YU9UC",
+  "name": "フレネミー",
+  "nameColor": "0xfff05637",
+  "icon": {
+   "id": 28001081
+  },
+  "trophies": 54578,
+  "highestTrophies": 54583,
+  "totalPrestigeLevel": 38,
+  "fame": 30869,
+  "fameTierName": "SATURNIAN FAME I",
+  "expLevel": 201,
+  "expPoints": 207143,
+  "isQualifiedFromChampionshipChallenge": false,
+  "3vs3Victories": 10304,
+  "soloVictories": 1979,
+  "duoVictories": 79,
+  "bestRoboRumbleTime": 0,
+  "bestTimeAsBigBrawler": 0,
+  "rankedSeasonId": 52,
+  "rankedRank": 16,
+  "rankedRankName": "LEGENDARY I",
+  "rankedElo": 6357,
+  "highestSeasonRankedRank": 17,
+  "highestSeasonRankedRankName": "LEGENDARY II",
+  "highestSeasonRankedElo": 6818,
+  "highestAllTimeRankedRank": 18,
+  "highestAllTimeRankedRankName": "LEGENDARY III",
+  "highestAllTimeRankedElo": 8042,
+  "club": {
+   "tag": "#2CQRCJCCL",
+   "name": "クラブ #2CQRCJCCL"
+  }
+ },
+ "rankedItem": {
+  "battleTime": "20261220T033516.000Z",
+  "event": {
+   "id": 15000022,
+   "mode": "bounty",
+   "modeId": 3,
+   "map": "Hideout"
+  },
+  "battle": {
+   "mode": "bounty",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 120,
+   "starPlayer": {
+    "tag": "#Q20YULLJP",
+    "name": "神様",
+    "brawler": {
+     "id": 16000015,
+     "name": "PIPER",
+     "power": 11,
+     "trophies": 16
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#8PUC90V8",
+      "name": "NOCKS",
+      "brawler": {
+       "id": 16000066,
+       "name": "R-T",
+       "power": 11,
+       "trophies": 16
+      },
+      "bannedBrawler": {
+       "id": 16000065,
+       "name": "MANDY"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 1,
+       "damageDealt": 25750,
+       "healing": 21456,
+       "damageTaken": 32202,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 2
+       }
+      }
+     },
+     {
+      "tag": "#2QY0VVP2U",
+      "name": "tuna27",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 16
+      },
+      "bannedBrawler": {
+       "id": 16000111,
+       "name": "THUNDER FROGS"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 0,
+       "damageDealt": 37137,
+       "healing": 10592,
+       "damageTaken": 13839,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 4
+       }
+      }
+     },
+     {
+      "tag": "#222PC0GVPV",
+      "name": "ナドン１０",
+      "brawler": {
+       "id": 16000042,
+       "name": "BYRON",
+       "power": 11,
+       "trophies": 16
+      },
+      "bannedBrawler": {
+       "id": 16000036,
+       "name": "NANI"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 2,
+       "damageDealt": 17927,
+       "healing": 8334,
+       "damageTaken": 15997,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 2
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2CRU9YU9UC",
+      "name": "フレネミー",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 16
+      },
+      "bannedBrawler": {
+       "id": 16000031,
+       "name": "MR. P"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 2,
+       "damageDealt": 28533,
+       "healing": 16489,
+       "damageTaken": 30709,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 3
+       }
+      }
+     },
+     {
+      "tag": "#Y8CJ9VCJJ",
+      "name": "森鴎外",
+      "brawler": {
+       "id": 16000032,
+       "name": "MAX",
+       "power": 11,
+       "trophies": 16
+      },
+      "bannedBrawler": {
+       "id": 16000103,
+       "name": "NAJIA"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 14957,
+       "healing": 15070,
+       "damageTaken": 32685,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 1
+       }
+      }
+     },
+     {
+      "tag": "#Q20YULLJP",
+      "name": "神様",
+      "brawler": {
+       "id": 16000015,
+       "name": "PIPER",
+       "power": 11,
+       "trophies": 16
+      },
+      "bannedBrawler": {
+       "id": 16000097,
+       "name": "MINA"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 0,
+       "damageDealt": 12170,
+       "healing": 10570,
+       "damageTaken": 17420,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 5
+       }
+      }
+     }
+    ]
+   ]
+  }
+ },
+ "types": [
+  "soloRanked",
+  "ranked"
+ ]
+}
