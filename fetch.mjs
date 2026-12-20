@@ -1,0 +1,84 @@
+// Brawl Stars → data.json (GitHub Actions で 30 分おきに実行)
+// キーは Secret「BS_TOKEN」から読む。キーは登録 IP 45.79.218.79（RoyaleAPI プロキシ）で発行すること。
+import fs from "node:fs";
+
+const TAG = "2CRU9YUC";
+const BASE = "https://bsproxy.royaleapi.dev/v1";
+const OUT = "data.json";
+
+const TIERS = ["ブロンズ", "シルバー", "ゴールド", "ダイヤモンド", "ミシック", "レジェンダリー", "マスター"];
+const ROMAN = ["I", "II", "III"];
+function rankName(n) {
+  if (!Number.isFinite(n) || n < 1) return null;
+  if (n >= 22) return "プロ";
+  return TIERS[Math.floor((n - 1) / 3)] + " " + ROMAN[(n - 1) % 3];
+}
+
+async function get(path) {
+  const r = await fetch(BASE + path, { headers: { Authorization: "Bearer " + process.env.BS_TOKEN } });
+  if (!r.ok) throw new Error("HTTP " + r.status + " for " + path.split("/")[1] + ": " + (await r.text()).slice(0, 200));
+  return r.json();
+}
+
+function me(battle) {
+  const all = [...(battle.players || []), ...((battle.teams || []).flat())];
+  return all.find(p => (p.tag || "").replace("#", "") === TAG);
+}
+
+function outcome(item) {
+  const b = item.battle || {};
+  if (b.result === "victory") return "W";
+  if (b.result === "defeat") return "L";
+  if (b.result === "draw") return "D";
+  if (Number.isFinite(b.rank)) {
+    const duo = /duo/i.test(item.event?.mode || b.mode || "");
+    return b.rank <= (duo ? 2 : 4) ? "W" : "L";
+  }
+  return null;
+}
+
+if (!process.env.BS_TOKEN) {
+  console.error("Secret BS_TOKEN がありません");
+  process.exit(1);
+}
+
+const old = (() => { try { return JSON.parse(fs.readFileSync(OUT, "utf8")); } catch { return {}; } })();
+const player = await get("/players/%23" + TAG);
+const log = await get("/players/%23" + TAG + "/battlelog");
+const items = log.items || [];
+
+const results = [];
+let rw = 0, rl = 0, rankN = old.rank?.n ?? null, rankAt = old.rank?.at ?? null;
+for (const it of items) {
+  const o = outcome(it);
+  if (o) results.push(o);
+  const b = it.battle || {};
+  // 通常のトロフィー戦は type "ranked"、ガチバトルは "soloRanked" / "teamRanked"
+  if (/^(solo|team)Ranked$/i.test(b.type || "")) {
+    if (o === "W") rw++;
+    if (o === "L") rl++;
+    const p = me(b);
+    const n = p?.brawler?.trophies ?? p?.brawlers?.[0]?.trophies;
+    const at = Date.parse((it.battleTime || "").replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d).*$/, "$1-$2-$3T$4:$5:$6Z"));
+    if (Number.isFinite(n) && (rankAt == null || at > rankAt)) { rankN = n; rankAt = at; }
+  }
+}
+
+const now = Date.now();
+const history = Array.isArray(old.history) ? old.history.slice() : [];
+const lastV = history.length ? history[history.length - 1].v : null;
+if (lastV !== player.trophies) history.push({ t: now, v: player.trophies });
+
+const data = {
+  status: "ok",
+  updated: now,
+  name: player.name,
+  trophies: player.trophies,
+  highestTrophies: player.highestTrophies,
+  rank: rankN == null ? null : { n: rankN, name: rankName(rankN), at: rankAt },
+  recent: { wins: results.filter(x => x === "W").length, losses: results.filter(x => x === "L").length, last: results.slice(0, 25) },
+  ranked: { wins: rw, losses: rl },
+  history: history.slice(-40),
+};
+fs.writeFileSync(OUT, JSON.stringify(data) + "\n");
+console.log("ok", data.trophies, data.rank?.name, data.recent.wins + "-" + data.recent.losses);
