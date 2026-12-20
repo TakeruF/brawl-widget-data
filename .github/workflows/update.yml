@@ -1,7 +1,7 @@
 name: update
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "7,37 * * * *"  # 00分・30分ちょうどは混んで飛ばされやすいのでずらす
   workflow_dispatch:
     inputs:
       debug:
