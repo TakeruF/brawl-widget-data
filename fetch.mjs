@@ -81,4 +81,9 @@ const data = {
   history: history.slice(-40),
 };
 fs.writeFileSync(OUT, JSON.stringify(data) + "\n");
+if (process.env.DEBUG_DUMP) {
+  const top = Object.fromEntries(Object.entries(player).filter(([, v]) => !Array.isArray(v)));
+  const rankedItem = items.find(it => /^(solo|team)Ranked$/i.test(it.battle?.type || ""));
+  fs.writeFileSync("debug.json", JSON.stringify({ playerTop: top, rankedItem, types: [...new Set(items.map(it => it.battle?.type))] }, null, 1) + "\n");
+}
 console.log("ok", data.trophies, data.rank?.name, data.recent.wins + "-" + data.recent.losses);

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      debug:
+        description: "debug.json も書く"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency: update
@@ -17,8 +22,10 @@ jobs:
       - run: node fetch.mjs
         env:
           BS_TOKEN: ${{ secrets.BS_TOKEN }}
+          DEBUG_DUMP: ${{ github.event.inputs.debug }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
+          [ -f debug.json ] && git add debug.json
           git diff --cached --quiet || (git commit -m "update data" && git push)
