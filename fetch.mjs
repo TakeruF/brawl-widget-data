@@ -45,7 +45,7 @@ if (!process.env.BS_TOKEN) {
 const old = (() => { try { return JSON.parse(fs.readFileSync(OUT, "utf8")); } catch { return {}; } })();
 const player = await get("/players/%23" + TAG);
 const log = await get("/players/%23" + TAG + "/battlelog");
-const items = log.items || [];
+const items = (log.items || []).slice(0, 20); // 直近20戦
 
 const results = [];
 let rw = 0, rl = 0, rankN = old.rank?.n ?? null, rankAt = old.rank?.at ?? null;
@@ -90,7 +90,7 @@ const data = {
   allTimeBest: rk(player.highestAllTimeRankedRank, player.highestAllTimeRankedRankName, player.highestAllTimeRankedElo),
   season: player.rankedSeasonId ?? null,
   eloHistory: eloHistory.slice(-40),
-  recent: { wins: results.filter(x => x === "W").length, losses: results.filter(x => x === "L").length, last: results.slice(0, 25) },
+  recent: { wins: results.filter(x => x === "W").length, losses: results.filter(x => x === "L").length, last: results.slice(0, 20) },
   ranked: { wins: rw, losses: rl },
   history: history.slice(-40),
 };
