@@ -69,13 +69,27 @@ const history = Array.isArray(old.history) ? old.history.slice() : [];
 const lastV = history.length ? history[history.length - 1].v : null;
 if (lastV !== player.trophies) history.push({ t: now, v: player.trophies });
 
+// ガチバトル: プロフィールの rankedRank / rankedElo を優先（なければ対戦記録から）
+const rk = (n, en, elo) => (Number.isFinite(n) && n > 0 ? { n, name: rankName(n) || en || null, elo: Number.isFinite(elo) ? elo : null } : null);
+const nowRank = rk(player.rankedRank, player.rankedRankName, player.rankedElo);
+if (nowRank) { rankN = nowRank.n; rankAt = now; }
+const eloHistory = Array.isArray(old.eloHistory) ? old.eloHistory.slice() : [];
+if (nowRank?.elo != null) {
+  const season = player.rankedSeasonId ?? null, last = eloHistory[eloHistory.length - 1];
+  if (!last || last.v !== nowRank.elo || last.s !== season) eloHistory.push({ t: now, v: nowRank.elo, s: season });
+}
+
 const data = {
   status: "ok",
   updated: now,
   name: player.name,
   trophies: player.trophies,
   highestTrophies: player.highestTrophies,
-  rank: rankN == null ? null : { n: rankN, name: rankName(rankN), at: rankAt },
+  rank: rankN == null ? null : { n: rankN, name: rankName(rankN), elo: nowRank?.elo ?? null, at: rankAt },
+  seasonBest: rk(player.highestSeasonRankedRank, player.highestSeasonRankedRankName, player.highestSeasonRankedElo),
+  allTimeBest: rk(player.highestAllTimeRankedRank, player.highestAllTimeRankedRankName, player.highestAllTimeRankedElo),
+  season: player.rankedSeasonId ?? null,
+  eloHistory: eloHistory.slice(-40),
   recent: { wins: results.filter(x => x === "W").length, losses: results.filter(x => x === "L").length, last: results.slice(0, 25) },
   ranked: { wins: rw, losses: rl },
   history: history.slice(-40),
