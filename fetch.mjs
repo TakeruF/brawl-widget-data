@@ -79,6 +79,26 @@ if (nowRank?.elo != null) {
   if (!last || last.v !== nowRank.elo || last.s !== season) eloHistory.push({ t: now, v: nowRank.elo, s: season });
 }
 
+// ブロウラー別: 自分が使ったブロウラーの勝率（上位3）と、相手にいたブロウラーごとの自分の勝率（下位3）
+const titleCase = n => String(n || "").toLowerCase().replace(/(^|[\s.\-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+const isMe = p => (p?.tag || "").replace("#", "") === TAG;
+const mine = {}, foes = {};
+const add = (map, name, o) => { if (!name) return; const k = titleCase(name); map[k] ??= { name: k, w: 0, l: 0 }; if (o === "W") map[k].w++; else map[k].l++; };
+for (const it of items) {
+  const o = outcome(it);
+  if (o !== "W" && o !== "L") continue;   // 引き分けは数えない
+  const b = it.battle || {};
+  const p = me(b);
+  add(mine, p?.brawler?.name ?? p?.brawlers?.[0]?.name, o);
+  const others = b.teams ? b.teams.filter(t => !t.some(isMe)).flat() : (b.players || []).filter(x => !isMe(x));
+  for (const n of new Set(others.map(x => x?.brawler?.name ?? x?.brawlers?.[0]?.name).filter(Boolean))) add(foes, n, o);
+}
+// 並びは試合数で補正した勝率 (勝+1)/(試合+2) で決める（1戦だけの100%が上に来すぎないように）。表示は実際の勝率
+const score = x => (x.w + 1) / (x.w + x.l + 2);
+const pick = (map, dir) => Object.values(map)
+  .sort((a, b) => dir * (score(b) - score(a)) || (b.w + b.l) - (a.w + a.l) || a.name.localeCompare(b.name))
+  .slice(0, 3);
+
 const data = {
   status: "ok",
   updated: now,
@@ -93,6 +113,7 @@ const data = {
   recent: { wins: results.filter(x => x === "W").length, losses: results.filter(x => x === "L").length, last: results.slice(0, 20) },
   ranked: { wins: rw, losses: rl },
   history: history.slice(-40),
+  brawlers: { best: pick(mine, 1), worstVs: pick(foes, -1) },
 };
 fs.writeFileSync(OUT, JSON.stringify(data) + "\n");
 if (process.env.DEBUG_DUMP) {
